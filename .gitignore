@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Xcode – προσωπικές ρυθμίσεις χρήστη
+xcuserdata/
+
+# Xcode – αρχεία build
+build/
+DerivedData/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
