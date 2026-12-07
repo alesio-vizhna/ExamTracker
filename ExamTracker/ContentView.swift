@@ -8,16 +8,15 @@
 import SwiftUI
 
 struct ContentView: View {
+    let courses = ["Ενσωματωμένα συστήματα", "Αλγόριθμοι και Πολυπλοκότητα", "Ευρυζωνικά δίκτυα", "Τεχνολογία Λογισμικού", "Ψηφιακές Τηλεπικοινωνίες", "Τεχνητή Νοημοσύνη"]
     var body: some View {
         VStack {
             Image(systemName: "book.closed")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
             Text("Τα μαθήματα μου")
-            List {
-                Text("Ενσωματωμένα συστήματα")
-                Text("Αλγόριθμοι και πολυπλοκότητα")
-                Text("Ευρυζωνικά δίκτυα")
+            List(courses, id: \.self) { course in
+                Text(course)
             }
         }
         .padding()
