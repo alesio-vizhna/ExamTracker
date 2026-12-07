@@ -14,6 +14,11 @@ struct ContentView: View {
                 .imageScale(.large)
                 .foregroundStyle(.tint)
             Text("Τα μαθήματα μου")
+            List {
+                Text("Ενσωματωμένα συστήματα")
+                Text("Αλγόριθμοι και πολυπλοκότητα")
+                Text("Ευρυζωνικά δίκτυα")
+            }
         }
         .padding()
     }
