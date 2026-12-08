@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-ExamTracker is a SwiftUI app for iPhone and iPad (deployment target iOS 27.2, Xcode 27.2), with no third-party dependencies. It is at an early stage: `ExamTrackerApp` shows `ContentView`, a title and a hardcoded list of courses. There is no data model or persistence yet.
+ExamTracker is a SwiftUI app for iPhone and iPad (deployment target iOS 27.2, Xcode 27.2), with no third-party dependencies. It is at an early stage: `ExamTrackerApp` shows `ContentView`, a title and a list built from a hardcoded array of `Course` values (`Course.swift`: name and exam date). There is no persistence yet.
 
 ## Commands
 
