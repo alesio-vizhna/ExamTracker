@@ -8,13 +8,14 @@
 import SwiftUI
 
 struct ContentView: View {
+    // Προσωρινές ημερομηνίες για τα μαθήματα εκτός προόδων. θα αλλάξουν όταν βγει το πρόγραμμα.
     let courses = [
-        Course(name: "Ενσωματωμένα συστήματα", examDate: Date()),
-        Course(name: "Αλγόριθμοι και Πολυπλοκότητα", examDate: Date()),
-        Course(name: "Ευρυζωνικά δίκτυα", examDate: Date()),
+        Course(name: "Ενσωματωμένα συστήματα", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 1, day: 18))!),
+        Course(name: "Αλγόριθμοι και Πολυπλοκότητα", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 1, day: 22))!),
+        Course(name: "Ευρυζωνικά δίκτυα", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 1, day: 30))!),
         Course(name: "Τεχνολογία Λογισμικού", examDate: Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 14))!),
         Course(name: "Ψηφιακές Τηλεπικοινωνίες", examDate: Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 15))!),
-        Course(name: "Τεχνητή Νοημοσύνη", examDate: Date())]
+        Course(name: "Τεχνητή Νοημοσύνη", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 2, day: 3))!)]
     var body: some View {
         VStack {
             Image(systemName: "book.closed")
