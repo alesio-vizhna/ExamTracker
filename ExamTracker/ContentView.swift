@@ -22,7 +22,7 @@ struct ContentView: View {
                 .imageScale(.large)
                 .foregroundStyle(.tint)
             Text("Τα μαθήματά μου")
-            List(courses, id: \.name) { course in
+            List(courses.sorted(by: {first, second in first.examDate < second.examDate }), id: \.name) { course in
                 VStack(alignment: .leading) {
                     Text(course.name)
                     Text(course.examDate, style: .date)
