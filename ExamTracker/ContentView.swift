@@ -30,6 +30,7 @@ struct ContentView: View {
             }
         }
         .padding()
+        .environment(\.locale, Locale(identifier: "el_GR"))
     }
 }
 
