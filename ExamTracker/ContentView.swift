@@ -26,6 +26,7 @@ struct ContentView: View {
                 VStack(alignment: .leading) {
                     Text(course.name)
                     Text(course.examDate, style: .date)
+                        .foregroundStyle(.secondary)
                 }
             }
         }
