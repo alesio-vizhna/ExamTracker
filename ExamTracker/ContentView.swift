@@ -28,8 +28,15 @@ struct ContentView: View {
                         .font(.headline)
                     Text(course.examDate, style: .date)
                         .foregroundStyle(.secondary)
-                    Text("σε \(Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: course.examDate).day!) ημέρες")
-                        .foregroundStyle(.secondary)
+                    let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: course.examDate).day!
+                    if days < 0 {
+                        Text("Η εξέταση έχει ολοκληρωθεί")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("Σε \(days) ημέρες")
+                        
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
         }
