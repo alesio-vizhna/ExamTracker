@@ -34,7 +34,6 @@ struct ContentView: View {
                             .foregroundStyle(.secondary)
                     } else {
                         Text("Σε \(days) ημέρες")
-                        
                             .foregroundStyle(.secondary)
                     }
                 }
