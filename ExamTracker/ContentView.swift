@@ -8,14 +8,14 @@
 import SwiftUI
 
 struct ContentView: View {
-    // Προσωρινές ημερομηνίες για τα μαθήματα εκτός προόδων. θα αλλάξουν όταν βγει το πρόγραμμα.
+    // Προσωρινά: ώρες από την εξεταστική 2025-26, δοκιμαστικές αίθουσες.
     let courses = [
-        Course(name: "Ενσωματωμένα συστήματα", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 1, day: 18))!),
-        Course(name: "Αλγόριθμοι και Πολυπλοκότητα", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 1, day: 22))!),
-        Course(name: "Ευρυζωνικά δίκτυα", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 1, day: 30))!),
-        Course(name: "Τεχνολογία Λογισμικού", examDate: Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 14))!),
-        Course(name: "Ψηφιακές Τηλεπικοινωνίες", examDate: Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 15))!),
-        Course(name: "Τεχνητή Νοημοσύνη", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 2, day: 3))!)]
+        Course(name: "Ενσωματωμένα συστήματα", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 1, day: 26, hour: 15))!, room: "Δοκιμαστική 1"),
+        Course(name: "Αλγόριθμοι και Πολυπλοκότητα", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 1, day: 19, hour: 12))!, room: "Δοκιμαστική 2"),
+        Course(name: "Ευρυζωνικά δίκτυα", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 1, day: 22, hour: 9))!, room: "Δοκιμαστική 3"),
+        Course(name: "Τεχνολογία Λογισμικού", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 2, day: 1, hour: 9))!, room: "Δοκιμαστική 4"),
+        Course(name: "Ψηφιακές Τηλεπικοινωνίες", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 2, day: 4, hour: 15))!, room: "Δοκιμαστική 5"),
+        Course(name: "Τεχνητή Νοημοσύνη", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 2, day: 3, hour: 15))!, room: "Δοκιμαστική 6")]
     var body: some View {
         VStack {
             Image(systemName: "book.closed")
@@ -28,6 +28,8 @@ struct ContentView: View {
                         .font(.headline)
                     Text(course.examDate, style: .date)
                         .foregroundStyle(.secondary)
+                    Text(course.examDate, style: .time)
+                        .foregroundStyle(.secondary)
                     let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: course.examDate).day!
                     if days < 0 {
                         Text("Η εξέταση έχει ολοκληρωθεί")
@@ -36,6 +38,8 @@ struct ContentView: View {
                         Text("Σε \(days) ημέρες")
                             .foregroundStyle(.secondary)
                     }
+                    Text("Αίθουσα: \(course.room)")
+                        .foregroundStyle(.secondary)
                 }
             }
         }

@@ -9,5 +9,6 @@ import Foundation
 
 struct Course {
     let name: String
-    var examDate: Date 
+    var examDate: Date
+    var room: String
 }
