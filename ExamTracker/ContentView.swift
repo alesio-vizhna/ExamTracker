@@ -23,28 +23,34 @@ struct ContentView: View {
                 .foregroundStyle(.tint)
             Text("Τα μαθήματά μου")
             List(courses.sorted(by: { first, second in first.examDate < second.examDate }), id: \.name) { course in
-                VStack(alignment: .leading) {
-                    HStack(alignment: .top) {
+                HStack {
+                    VStack(alignment: .leading) {
                         Text(course.name)
                             .font(.headline)
-                        Spacer()
-                        Text(course.examDate, style: .time)
+                        Text("📍 \(course.room)")
+                            .font(.subheadline)
                             .bold()
-                            .foregroundStyle(.blue)
-                    }
-                    Text(course.examDate, style: .date)
+                        HStack {
+                            Image(systemName: "calendar")
+                            Text(course.examDate, style: .date)
+                        }
                         .foregroundStyle(.secondary)
-                    
-                    let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: course.examDate).day!
-                    if days < 0 {
-                        Text("Η εξέταση έχει ολοκληρωθεί")
-                            .foregroundStyle(.secondary)
-                    } else {
-                        Text("Σε \(days) ημέρες")
-                            .foregroundStyle(.secondary)
-                    }
-                    Text("Αίθουσα: \(course.room)")
+
+                        let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: course.examDate).day!
+                        HStack {
+                            Image(systemName: "hourglass")
+                            if days < 0 {
+                                Text("Η εξέταση έχει ολοκληρωθεί")
+                            } else {
+                                Text("Σε \(days) ημέρες")
+                            }
+                        }
                         .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Text(course.examDate, style: .time)
+                        .bold()
+                        .foregroundStyle(.blue)
                 }
             }
         }
