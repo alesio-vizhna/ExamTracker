@@ -27,11 +27,16 @@ struct ContentView: View {
                     VStack(alignment: .leading) {
                         Text(course.name)
                             .font(.headline)
-                        Text("📍 \(course.room)")
-                            .font(.subheadline)
-                            .bold()
+                        HStack {
+                            Text("📍")
+                                .frame(width: 22)
+                            Text(course.room)
+                        }
+                        .font(.subheadline)
+                        .bold()
                         HStack {
                             Image(systemName: "calendar")
+                                .frame(width: 22)
                             Text(course.examDate, style: .date)
                         }
                         .foregroundStyle(.secondary)
@@ -39,6 +44,7 @@ struct ContentView: View {
                         let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: course.examDate).day!
                         HStack {
                             Image(systemName: "hourglass")
+                                .frame(width: 22)
                             if days < 0 {
                                 Text("Η εξέταση έχει ολοκληρωθεί")
                             } else {
