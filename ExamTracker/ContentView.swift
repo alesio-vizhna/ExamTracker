@@ -24,12 +24,17 @@ struct ContentView: View {
             Text("Τα μαθήματά μου")
             List(courses.sorted(by: { first, second in first.examDate < second.examDate }), id: \.name) { course in
                 VStack(alignment: .leading) {
-                    Text(course.name)
-                        .font(.headline)
+                    HStack(alignment: .top) {
+                        Text(course.name)
+                            .font(.headline)
+                        Spacer()
+                        Text(course.examDate, style: .time)
+                            .bold()
+                            .foregroundStyle(.blue)
+                    }
                     Text(course.examDate, style: .date)
                         .foregroundStyle(.secondary)
-                    Text(course.examDate, style: .time)
-                        .foregroundStyle(.secondary)
+                    
                     let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: course.examDate).day!
                     if days < 0 {
                         Text("Η εξέταση έχει ολοκληρωθεί")
