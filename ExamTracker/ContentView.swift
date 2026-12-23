@@ -18,10 +18,15 @@ struct ContentView: View {
         Course(name: "Τεχνητή Νοημοσύνη", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 2, day: 3, hour: 15))!, room: "Δοκιμαστική 6")]
     var body: some View {
         VStack {
-            Image(systemName: "book.closed")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Τα μαθήματά μου")
+            HStack {
+                Image(systemName: "graduationcap.fill")
+                    .imageScale(.large)
+                    .foregroundStyle(.tint)
+                Text("Οι εξετάσεις μου")
+                    .font(.title2)
+                    .bold()
+            }
+            .padding(.trailing, 40)
             List(courses.sorted(by: { first, second in first.examDate < second.examDate }), id: \.name) { course in
                 HStack {
                     VStack(alignment: .leading) {
