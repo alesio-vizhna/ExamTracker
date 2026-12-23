@@ -49,6 +49,7 @@ struct ContentView: View {
             }
         }
         .padding()
+        .background(Color(.systemGroupedBackground))
         .environment(\.locale, Locale(identifier: "el_GR"))
     }
 }
