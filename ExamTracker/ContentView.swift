@@ -50,7 +50,7 @@ struct ContentView: View {
                         HStack {
                             Image(systemName: "hourglass")
                                 .frame(width: 22)
-                            if days < 0 {
+                            if course.examDate <= Date() {
                                 Text("Η εξέταση έχει ολοκληρωθεί")
                             } else {
                                 Text("Σε \(days) ημέρες")
