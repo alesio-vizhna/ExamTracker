@@ -18,32 +18,55 @@ struct ContentView: View {
         Course(name: "Τεχνητή Νοημοσύνη", examDate: Calendar.current.date(from: DateComponents(year: 2027, month: 2, day: 3, hour: 15))!, room: "Δοκιμαστική 6")]
     var body: some View {
         VStack {
-            Image(systemName: "book.closed")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Τα μαθήματά μου")
+            HStack {
+                Image(systemName: "graduationcap.fill")
+                    .imageScale(.large)
+                    .foregroundStyle(.tint)
+                Text("Οι εξετάσεις μου")
+                    .font(.title2)
+                    .bold()
+            }
+            .padding(.trailing, 40)
             List(courses.sorted(by: { first, second in first.examDate < second.examDate }), id: \.name) { course in
-                VStack(alignment: .leading) {
-                    Text(course.name)
-                        .font(.headline)
-                    Text(course.examDate, style: .date)
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text(course.name)
+                            .font(.headline)
+                        HStack {
+                            Text("📍")
+                                .frame(width: 22)
+                            Text(course.room)
+                        }
+                        .font(.subheadline)
+                        .bold()
+                        HStack {
+                            Image(systemName: "calendar")
+                                .frame(width: 22)
+                            Text(course.examDate, style: .date)
+                        }
                         .foregroundStyle(.secondary)
-                    Text(course.examDate, style: .time)
+
+                        let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: course.examDate).day!
+                        HStack {
+                            Image(systemName: "hourglass")
+                                .frame(width: 22)
+                            if course.examDate <= Date() {
+                                Text("Η εξέταση έχει ολοκληρωθεί")
+                            } else {
+                                Text("Σε \(days) ημέρες")
+                            }
+                        }
                         .foregroundStyle(.secondary)
-                    let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: course.examDate).day!
-                    if days < 0 {
-                        Text("Η εξέταση έχει ολοκληρωθεί")
-                            .foregroundStyle(.secondary)
-                    } else {
-                        Text("Σε \(days) ημέρες")
-                            .foregroundStyle(.secondary)
                     }
-                    Text("Αίθουσα: \(course.room)")
-                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Text(course.examDate, style: .time)
+                        .bold()
+                        .foregroundStyle(.blue)
                 }
             }
         }
         .padding()
+        .background(Color(.systemGroupedBackground))
         .environment(\.locale, Locale(identifier: "el_GR"))
     }
 }
