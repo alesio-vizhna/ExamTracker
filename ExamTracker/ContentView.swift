@@ -45,18 +45,28 @@ struct ContentView: View {
                             Text(course.examDate, style: .date)
                         }
                         .foregroundStyle(.secondary)
-
-                        let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: course.examDate).day!
-                        HStack {
-                            Image(systemName: "hourglass")
-                                .frame(width: 22)
-                            if course.examDate <= Date() {
-                                Text("Η εξέταση έχει ολοκληρωθεί")
-                            } else {
-                                Text("Σε \(days) ημέρες")
+                        TimelineView(.periodic(from: .now, by: 1)) { context in
+                            let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: context.date), to: course.examDate).day!
+                            let left = Calendar.current.dateComponents([.day, .hour, .minute, .second], from: context.date, to: course.examDate)
+                            HStack {
+                                Image(systemName: "hourglass")
+                                    .frame(width: 22)
+                                if course.examDate <= context.date {
+                                    Text("Η εξέταση έχει ολοκληρωθεί")
+                                } else if left.day! < 1 && left.hour! < 1 && left.minute! < 1 {
+                                    Text("Σε \(left.second!) \(left.second! == 1 ? "δευτερόλεπτο" : "δευτερόλεπτα")")
+                                } else if left.day! < 1 && left.hour! < 1 {
+                                    Text("Σε \(left.minute!) \(left.minute! == 1 ? "λεπτό" : "λεπτά")")
+                                } else if left.day! < 1 {
+                                    Text("Σε \(left.hour!) \(left.hour! == 1 ? "ώρα" : "ώρες") και \(left.minute!) \(left.minute! == 1 ? "λεπτό" : "λεπτά")")
+                                } else if left.day! < 3 {
+                                    Text("Σε \(left.day!) \(left.day! == 1 ? "ημέρα" : "ημέρες") και \(left.hour!) \(left.hour! == 1 ? "ώρα" : "ώρες")")
+                                } else {
+                                    Text("Σε \(days) ημέρες")
+                                }
                             }
+                            .foregroundStyle(.secondary)
                         }
-                        .foregroundStyle(.secondary)
                     }
                     Spacer()
                     Text(course.examDate, style: .time)
