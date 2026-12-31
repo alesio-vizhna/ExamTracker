@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-ExamTracker is a SwiftUI app for iPhone and iPad (deployment target iOS 27.2, Xcode 27.2), with no third-party dependencies. It is at an early stage: `ExamTrackerApp` shows `ContentView`, a title and a list built from a hardcoded array of `Course` values (`Course.swift`: name and exam date). There is no persistence yet.
+ExamTracker is a SwiftUI app for iPhone and iPad (deployment target iOS 27.2, Xcode 27.2), with no third-party dependencies. It is at an early stage: `ExamTrackerApp` shows `ContentView`: a title and a list of `Course` values (`Course.swift`: name, exam date, room) sorted by exam date. Each row shows the room, date, time and a countdown refreshed every second with `TimelineView`. The courses are a temporary hardcoded array with placeholder dates and rooms. There is no persistence yet.
 
 ## Commands
 
@@ -37,7 +37,7 @@ There is no test target and no linter or formatter configured, so `xcodebuild te
 
 ## Language
 
-User-facing text is written in Greek, directly in the views. The project's development localization is `en` and there is no string catalog.
+User-facing text is written in Greek, directly in the views. The project's development localization is `en` and there is no string catalog. Dates and times follow the Greek locale, forced in `ContentView` with `.environment(\.locale, Locale(identifier: "el_GR"))`.
 
 
 ## How to work with me
